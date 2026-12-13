@@ -459,3 +459,13 @@ SELECT
         ELSE 'Low Payment'
     END AS payment_category
 FROM payments
+
+with total_data as (
+select customer_id,email,
+row_number() over(partition by email order by customer_id)
+as duplicate_email
+from customer
+)
+select customer_id,email,duplicate_email
+from total_data
+where duplicate_email > 1
